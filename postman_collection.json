@@ -1,0 +1,258 @@
+{
+  "info": {
+    "name": "Student Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "List students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "Search and filter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students?search=Rahul&department_id=1&semester=5"
+      }
+    },
+    {
+      "name": "Get student",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/1"
+      }
+    },
+    {
+      "name": "Add student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Kiran Rao\",\n  \"enrollment\": \"AIML2026010\",\n  \"department_id\": 1,\n  \"semester\": 5,\n  \"email\": \"kiran@example.com\",\n  \"phone\": \"9876500000\",\n  \"admission_date\": \"2026-07-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Update student 1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Rahul Sharma\",\n  \"enrollment\": \"AIML2026001\",\n  \"department_id\": 1,\n  \"semester\": 5,\n  \"email\": \"rahul@example.com\",\n  \"phone\": \"9876543210\",\n  \"admission_date\": \"2026-07-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Delete student 6",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/students/6"
+      }
+    },
+    {
+      "name": "List departments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/departments"
+      }
+    },
+    {
+      "name": "Get department",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/departments/1"
+      }
+    },
+    {
+      "name": "Add department",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/departments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"department_name\": \"Civil Engineering\",\n  \"department_code\": \"CIVIL\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Update department 5",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/departments/5",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"department_name\": \"Mechanical Engineering\",\n  \"department_code\": \"MECH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Delete department 1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/departments/1"
+      }
+    },
+    {
+      "name": "Save attendance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/attendance",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"attendance_date\": \"2026-12-28\",\n  \"records\": [\n    {\n      \"student_id\": 1,\n      \"status\": \"Present\"\n    },\n    {\n      \"student_id\": 2,\n      \"status\": \"Absent\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "List attendance",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/attendance"
+      }
+    },
+    {
+      "name": "Correct attendance 1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/attendance/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Present\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Student report",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/attendance/student/1"
+      }
+    },
+    {
+      "name": "Department report",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/attendance/department/1"
+      }
+    },
+    {
+      "name": "Monthly report",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/attendance/report?month=2026-12"
+      }
+    },
+    {
+      "name": "Dashboard stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/dashboard/stats"
+      }
+    },
+    {
+      "name": "Dashboard departments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/dashboard/departments"
+      }
+    },
+    {
+      "name": "Recent students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/dashboard/recent-students"
+      }
+    }
+  ]
+}
